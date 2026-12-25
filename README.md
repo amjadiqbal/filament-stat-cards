@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amjadiqbal/filament-stat-cards/main/art/banner-dark.png">
-    <img alt="Stat Cards: richer stats overview widgets for Filament" src="https://raw.githubusercontent.com/amjadiqbal/filament-stat-cards/main/art/banner-light.png" width="100%">
+    <img alt="Stat Cards for Filament: a data poster of the demo stats, $48,200 revenue at 80% of target, 31 refunds, 1,204 signups" src="https://raw.githubusercontent.com/amjadiqbal/filament-stat-cards/main/art/banner-light.png" width="100%">
   </picture>
 </p>
 

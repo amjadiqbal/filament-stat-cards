@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Stat Cards</title>
+  <!-- a condensed percent sign, built from two stadium rings and a slash, over a progress bar at 80% -->
+  <rect width="512" height="512" rx="112" fill="#C8F169"/>
+  <g fill="#151A1E" fill-rule="evenodd">
+    <path d="M190 80 h4 a42 42 0 0 1 42 42 v64 a42 42 0 0 1 -42 42 h-4 a42 42 0 0 1 -42 -42 v-64 a42 42 0 0 1 42 -42 z M192 108 a16 16 0 0 0 -16 16 v60 a16 16 0 0 0 32 0 v-60 a16 16 0 0 0 -16 -16 z"/>
+    <path d="M318 236 h4 a42 42 0 0 1 42 42 v64 a42 42 0 0 1 -42 42 h-4 a42 42 0 0 1 -42 -42 v-64 a42 42 0 0 1 42 -42 z M320 264 a16 16 0 0 0 -16 16 v60 a16 16 0 0 0 32 0 v-60 a16 16 0 0 0 -16 -16 z"/>
+    <path d="M318 80 H362 L194 384 H150 Z"/>
+    <path d="M96 412 H416 V464 H96 Z M108 424 V452 H404 V424 Z"/>
+    <path d="M108 424 H345 V452 H108 Z"/>
+  </g>
+</svg>

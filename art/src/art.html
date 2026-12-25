@@ -1,0 +1,85 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Stat Cards art. Concept: a Swiss data poster. The README's own demo stats, set as huge condensed numerals, with the
+     progress bar and the bar chart drawn from the same numbers. Lime and ink, flat print.
+     Variants: #hero, #hero-dark (2560x1280), #social (1280x640), #dir (2560x1440). See CONCEPT.md. -->
+<style>
+  @font-face { font-family:"Saira"; src:url(fonts/SairaExtraCondensed-Black.ttf); font-weight:900; }
+  @font-face { font-family:"Saira"; src:url(fonts/SairaExtraCondensed-Bold.ttf); font-weight:700; }
+  @font-face { font-family:"Saira"; src:url(fonts/SairaExtraCondensed-Medium.ttf); font-weight:500; }
+  @font-face { font-family:"JB"; src:url(fonts/JetBrainsMono.ttf); font-weight:100 800; }
+  :root { --g:#C8F169; --i:#151A1E; }
+  body.dark { --g:#151A1E; --i:#C8F169; }
+  * { margin:0; box-sizing:border-box; }
+  html,body { width:100%; height:100%; overflow:hidden; background:var(--g); color:var(--i); }
+  #stage { position:absolute; left:0; top:0; width:2560px; height:1440px; transform-origin:0 0; font-family:"Saira"; }
+  .abs { position:absolute; }
+  .kick { font-weight:700; font-size:46px; letter-spacing:.02em; }
+  .name { font-weight:900; line-height:.8; letter-spacing:-.01em; }
+  .big { font-weight:900; line-height:.78; letter-spacing:-.02em; }
+  .lab { font-weight:500; font-size:50px; line-height:1.1; }
+  .lab b { font-weight:700; }
+  .rule { height:6px; background:var(--i); }
+  .hair { height:3px; background:var(--i); }
+  .track { height:66px; border:6px solid var(--i); }
+  .fill { height:100%; background:var(--i); }
+  .num { font-weight:900; line-height:.8; }
+  .bars { display:flex; align-items:flex-end; gap:14px; }
+  .bars i { display:block; width:34px; background:var(--i); }
+  .reg { position:absolute; width:56px; height:56px; }
+  .reg::before, .reg::after { content:""; position:absolute; background:var(--i); }
+  .reg::before { left:27px; top:0; width:3px; height:56px; }
+  .reg::after { top:27px; left:0; height:3px; width:56px; }
+  .reg span { position:absolute; left:14px; top:14px; width:28px; height:28px; border:3px solid var(--i); border-radius:50%; }
+  .facts { font-weight:500; line-height:1.25; }
+  .facts code { font-family:"JB"; font-size:.6em; }
+  .maker { position:absolute; font-family:"JB"; }
+</style></head>
+<body>
+<div id="stage">
+  <div class="abs kick" id="kick">Revenue · this month</div>
+  <div class="abs big" id="big">$48,200</div>
+  <div class="abs" id="prog">
+    <div class="track"><div class="fill" style="width:80%"></div></div>
+    <div class="lab" style="display:flex;justify-content:space-between;margin-top:18px"><span><b>↗ 12.4% increase</b></span><span>80% of the $60k target</span></div>
+  </div>
+  <div class="abs" id="col">
+    <div class="hair"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;padding:30px 0 34px">
+      <div><div class="num" style="font-size:230px">31</div><div class="lab">Refunds<br><b>↘ 22.5% decrease</b></div></div>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="hair"></div>
+    <div style="padding:30px 0 34px"><div class="num" style="font-size:230px">1,204</div><div class="lab">New signups since Monday</div></div>
+    <div class="hair"></div>
+    <div style="padding:30px 0 34px"><div class="num" style="font-size:230px">99.98%</div><div class="lab">Uptime <b>↗ 0.07% increase</b></div></div>
+    <div class="hair"></div>
+  </div>
+  <div class="abs name" id="name">Stat Cards</div>
+  <div class="abs lab" id="sub">richer stats for the Filament stats overview widget</div>
+  <div class="abs facts" id="facts">Progress bars, icon tiles, trends, badges and bar charts,<br>inside the StatsOverviewWidget you already have.<br>Free · MIT · Filament 4 and 5<br><code>composer require amjadiqbal/filament-stat-cards</code></div>
+  <div class="reg" id="r1"><span></span></div><div class="reg" id="r2"><span></span></div>
+</div>
+<div class="maker" id="maker">amjadiqbal / filament</div>
+<script>
+  // Per variant (stage units, 2560 wide): positions as [x,y,(w|size)].
+  const V = {
+    'hero':   { k:1,  kick:[150,130], big:[140,190,560], prog:[150,700,1470], col:[1820,130,600], name:[150,1010,200], sub:[150,1205,40], facts:null, reg:[[2440,60],[60,1170]], maker:[150,44,24] },
+    'social': { k:.5, kick:[110,110], big:[96,170,600],  prog:[110,720,1500], col:null,           name:[110,1000,230], sub:null,          facts:null, reg:[[2420,70],[1880,1150]], maker:[36,16,14], social:true },
+    'dir':    { k:1,  kick:[150,130], big:[140,190,560], prog:[150,700,1470], col:[1820,130,600], name:[150,980,200],  sub:null, facts:[150,1170,40], reg:[[2440,60],[2440,1330]], maker:[160,48,24] },
+  };
+  V['hero-dark'] = { ...V.hero, dark:true };
+  const v = V[location.hash.slice(1) || 'hero'];
+  if (v.dark) document.body.classList.add('dark');
+  const $ = id => document.getElementById(id);
+  $('stage').style.transform = `scale(${v.k})`;
+  const put = (id, a, prop) => { const e = $(id); if (!a) { e.style.display = 'none'; return; } e.style.left = a[0]+'px'; e.style.top = a[1]+'px'; if (a[2]) e.style[prop] = a[2] + 'px'; };
+  put('kick', v.kick); put('big', v.big, 'fontSize'); put('prog', v.prog, 'width'); put('col', v.col, 'width');
+  put('name', v.name, 'fontSize'); put('sub', v.sub, 'fontSize'); put('facts', v.facts, 'fontSize');
+  if (v.social) { $('kick').style.fontSize = '60px'; $('prog').querySelector('.lab').style.fontSize = '64px'; $('prog').querySelector('.track').style.height = '88px'; }
+  // refunds bar chart, from the README's chart([4, 9, 6, 12, 8, 14])
+  $('bars').innerHTML = [4, 9, 6, 12, 8, 14].map(n => `<i style="height:${n * 17}px"></i>`).join('');
+  [['r1', v.reg[0]], ['r2', v.reg[1]]].forEach(([id, p]) => { $(id).style.left = p[0]+'px'; $(id).style.top = p[1]+'px'; });
+  const m = $('maker'); m.style.right = v.maker[0]+'px'; m.style.bottom = v.maker[1]+'px'; m.style.fontSize = v.maker[2]+'px';
+</script>
+</body></html>
